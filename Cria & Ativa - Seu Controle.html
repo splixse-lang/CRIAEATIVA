@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRIA & ATIVA</title>
+    <style>
+        /* --- ESTILO BASE: SUAVE, CLARO E ACOLHEDOR --- */
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            color: #334155; /* Texto cinza escuro suave */
+            background-color: #f8fafc; /* Fundo claro e limpo */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 94vh;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: #ffffff; /* Fundo branco para os cartões */
+            border-radius: 20px; /* Cantos suavemente arredondados */
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.03);
+            overflow: hidden;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- CABEÇALHO ULTRA VIBRANTE --- */
+        header {
+            /* Degradê ultra vibrante e solar: Laranja Coral -> Rosa Ativo -> Ciano Turquesa */
+            background: linear-gradient(135deg, #ff5a1f 0%, #ec4899 55%, #00b4d8 100%);
+            padding: 35px 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 900; /* Bem grosso, limpo e marcante */
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        header p {
+            margin: 6px 0 0 0;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        /* --- ABAS DE NAVEGAÇÃO --- */
+        .tabs-nav {
+            display: flex;
+            background-color: #f1f5f9;
+            padding: 6px;
+            gap: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 12px 10px;
+            font-size: 0.8em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.25s ease;
+        }
+        .tab-btn:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+            color: #1e293b;
+        }
+        
+        /* Cores Ativas combinando com o topo vibrante */
+        .tab-btn[data-tab="tab-calculadora"].active {
+            background-color: #ff5a1f; /* Laranja Vivo */
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 90, 31, 0.2);
+        }
+        .tab-btn[data-tab="tab-estoque"].active {
+            background-color: #00b4d8; /* Ciano Dinâmico */
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.2);
+        }
+        .tab-btn[data-tab="tab-custos"].active {
+            background-color: #ec4899; /* Rosa Choque */
+            color: white;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.2);
+        }
+        .tab-btn[data-tab="tab-checklist"].active {
+            background-color: #4f46e5; /* Índigo Tecnológico */
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        /* --- CONTEÚDO DAS ABAS --- */
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 1.35em;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .title-calc { color: #ff5a1f; }
+        .title-estq { color: #00b4d8; }
+        .title-cust { color: #ec4899; }
+        .title-chk { color: #4f46e5; }
+
+        h4 {
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #475569;
+            margin: 20px 0 10px 0;
+        }
+
+        /* --- BOTÕES COMPACTOS --- */
+        button.btn-sm {
+            padding: 6px 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        button.btn-sm:active {
+            transform: scale(0.96);
+        }
+        
+        .btn-marinho { background-color: #1e293b; color: white; }
+        .btn-marinho:hover { background-color: #334155; }
+        .btn-oceano { background-color: #ff5a1f; color: white; }
+        .btn-oceano:hover { background-color: #e0440e; }
+        .btn-ciano { background-color: #00b4d8; color: white; }
+        .btn-ciano:hover { background-color: #0096b4; }
+        .btn-danger { background-color: #fee2e2; color: #ef4444; border: 1px solid #fca5a5; box-shadow: none; }
+        .btn-danger:hover { background-color: #fef2f2; color: #b91c1c; }
+        .btn-slate { background-color: #e2e8f0; color: #475569; }
+        .btn-slate:hover { background-color: #cbd5e1; }
+
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 2px solid #f1f5f9;
+        }
+
+        /* --- ENTRADAS DE FORMULÁRIO --- */
+        .input-group {
+            margin-bottom: 12px;
+        }
+        .input-group label {
+            font-size: 0.75em;
+            font-weight: 700;
+            color: #64748b;
+            display: block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .sublabel-hint {
+            display: block;
+            font-size: 0.78em;
+            color: #64748b;
+            text-transform: none;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        .input-group input, .input-group select, .input-group textarea, .material-item input, .inventory-grid input, .cost-row input {
+            width: 100%;
+            padding: 8px 12px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            color: #1e293b;
+            font-size: 0.9em;
+            box-sizing: border-box;
+            transition: all 0.2s;
+        }
+        .input-group input:read-only {
+            background-color: #f1f5f9;
+            color: #64748b;
+            border-color: #e2e8f0;
+            cursor: not-allowed;
+        }
+        .input-group textarea {
+            resize: vertical;
+            min-height: 60px;
+            font-family: inherit;
+        }
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus, .material-item input:focus, .cost-row input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.08);
+        }
+
+        /* Grids Layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 12px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .grid-estoque-campos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        /* Linhas Dinâmicas */
+        .material-item, .cost-row {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr 1fr auto;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+            background-color: #f8fafc;
+            padding: 6px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .cost-row {
+            grid-template-columns: 2.5fr 1.2fr 2fr auto;
+        }
+
+        /* --- CAIXAS DE RESULTADOS --- */
+        .result-box {
+            font-size: 0.95em;
+            font-weight: 600;
+            margin-top: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f1f5f9;
+            border-left: 4px solid #64748b;
+            color: #334155;
+        }
+        .result-box span {
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+        .result-box.marinho-light { border-left-color: #1e293b; }
+        .result-box.oceano-light { background-color: #fff7ed; border-left-color: #ff5a1f; color: #c2410c; }
+        .result-box.ciano-light { background-color: #ecfeff; border-left-color: #00b4d8; color: #0e7490; }
+
+        /* --- LISTAS E CHECKLISTS --- */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        ul li {
+            background-color: #f8fafc;
+            margin-bottom: 6px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            font-size: 0.9em;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+        }
+        ul li input[type="checkbox"] {
+            margin-right: 12px;
+            width: 16px;
+            height: 16px;
+            accent-color: #ff5a1f;
+            cursor: pointer;
+        }
+        #lista-pecas li {
+            justify-content: space-between;
+            background-color: #ffffff;
+            border-left: 4px solid #00b4d8;
+        }
+
+        .reminder-box {
+            background-color: #fef9c3;
+            border-left: 4px solid #eab308;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            color: #713f12;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.78em;
+            font-weight: 600;
+            color: #64748b;
+            background-color: #f1f5f9;
+            border-top: 1px solid #e2e8f0;
+            letter-spacing: 0.25px;
+        }
+
+        @media(max-width: 600px) {
+            .tabs-nav { flex-direction: column; }
+            .material-item, .cost-row { grid-template-columns: 1fr; gap: 4px; padding: 10px; }
+            .material-item button, .cost-row button { width: 100%; justify-content: center; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <header>
+        <h1>CRIA & ATIVA</h1>
+        <p>Valorizando o tempo, o talento e cada detalhe do seu artesanato</p>
+    </header>
+
+    <nav class="tabs-nav">
+        <button class="tab-btn active" data-tab="tab-calculadora">✨ Aba 1 - Calculadora de Preços</button>
+        <button class="tab-btn" data-tab="tab-estoque" onclick="syncCalculatedValues()">📦 Aba 2 - Controle de Estoque</button>
+        <button class="tab-btn" data-tab="tab-custos">🚀 Aba 3 - Custos Iniciais</button>
+        <button class="tab-btn" data-tab="tab-checklist">🎪 Aba 4 - Checklist Feira</button>
+    </nav>
+
+    <div id="tab-calculadora" class="tab-content active">
+        <h2 class="title-calc">🎨 Calculadora de Preços para Artesanato</h2>
+        
+        <div class="grid-2" style="background: #fff7ed; padding: 15px; border-radius: 14px; margin-bottom: 20px; border: 1px solid #ffedd5;">
+            <div class="input-group">
+                <label>Nome da Peça (criação):</label>
+                <input type="text" id="calc-nome-peca" placeholder="Ex: Cachecol de Lã" oninput="saveCalculatorState(); syncCalculatedValues();">
+            </div>
+            <div class="input-group">
+                <label>Descrição:</label>
+                <textarea id="calc-descricao-peca" placeholder="Escreva os detalhes da sua peça e o carinho colocado nela..." oninput="saveCalculatorState()"></textarea>
+            </div>
+        </div>
+
+        <div class="reminder-box">
+            💡 <strong>Lembrete de Ouro:</strong> Use esta calculadora para definir o preço justo das suas peças. Lembre-se de valorizar seu tempo e talento!
+        </div>
+
+        <h4>1. Custo de Materiais</h4>
+        <div id="materials-container"></div>
+        <button class="btn-sm btn-oceano" style="margin-top: 8px;" onclick="addMaterial()">+ Adicionar Material</button>
+        
+        <div class="result-box marinho-light">
+            Custo Total de Materiais: <span id="total-materials-cost">R$ 0,00</span>
+        </div>
+
+        <h4>2. Custo de Mão de Obra</h4>
+        <div class="grid-3">
+            <div class="input-group">
+                <label>Tempo Gasto na Peça (Horas)</label>
+                <input type="number" id="time-spent" value="4" step="0.1" oninput="calculatePrice()">
+            </div>
+            <div class="input-group">
+                <label>Valor da Sua Hora de Trabalho (R$)</label>
+                <input type="number" id="hourly-rate" value="30.00" step="0.01" oninput="calculatePrice()">
+            </div>
+        </div>
+        <div class="result-box marinho-light">
+            Custo Total de Mão de Obra: <span id="total-labor-cost">R$ 0,00</span>
+        </div>
+
+        <h4>3. Outros Custos e Margem de Lucro</h4>
+        <div class="grid-3">
+            <div class="input-group">
+                <label>Outras Despesas por Peça (R$)</label>
+                <input type="number" id="other-expenses" value="5.00" step="0.01" oninput="calculatePrice()">
+            </div>
+            <div class="input-group">
+                <label>Margem de Lucro Desejada (%)</label>
+                <input type="number" id="profit-margin" value="120" step="1" oninput="calculatePrice()">
+            </div>
+        </div>
+        <div class="result-box marinho-light">
+            Custo de Produção Base (Soma dos materiais + mão de obra + despesas): <span id="total-production-cost">R$ 0,00</span>
+        </div>
+
+        <h4>4. Preço Final Sugerido</h4>
+        <div class="result-box oceano-light">
+            Preço de Venda Sugerido (1.Material + 2.Mão-de-obra + 3.Outros Custos e Margem de Lucro): <span id="suggested-selling-price">R$ 0,00</span>
+        </div>
+        <div class="result-box ciano-light">
+            Preço de Venda Arredondado (Valor de vitrine à vista/PIX): <span id="rounded-selling-price">R$ 0,00</span>
+        </div>
+
+        <h4>5. Formas de Venda e Parcelamento</h4>
+        <div class="grid-3" style="background: #f1f5f9; padding: 15px; border-radius: 12px; border: 1px solid #cbd5e1;">
+            <div class="input-group">
+                <label>Forma de Pagamento</label>
+                <select id="sale-method" onchange="calculateFinancing()">
+                    <option value="pix">Dinheiro ou PIX (Sem taxa)</option>
+                    <option value="debito">Cartão de Débito</option>
+                    <option value="credito_a_vista">Cartão de Crédito À Vista</option>
+                    <option value="credito_parcelado">Cartão de Crédito Parcelado</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Taxa da Maquininha (%)</label>
+                <input type="number" id="card-tax-percent" value="2.5" step="0.1" oninput="calculateFinancing()">
+            </div>
+            <div class="input-group" id="installments-group" style="display:none;">
+                <label>Número de Parcelas</label>
+                <select id="sale-installments" onchange="calculateFinancing()">
+                    <option value="2">2x vezes</option>
+                    <option value="3">3x vezes</option>
+                    <option value="4">4x vezes</option>
+                    <option value="5">5x vezes</option>
+                    <option value="6">6x vezes</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="result-box oceano-light" id="financing-result-box" style="border-left-color: #ec4899; background-color: #fdf2f8; color: #be185d;">
+            Valor a Cobrar Ajustado com as Taxas: <span id="final-price-with-tax" style="color: #be185d;">R$ 0,00</span>
+        </div>
+        <div class="result-box marinho-light" id="installment-detail-box" style="display:none; background-color: #f8fafc;">
+            Valor de Cada Parcela Criada: <span id="installment-value-text">R$ 0,00</span>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-sm btn-slate" onclick="window.print()">🖨️ Imprimir</button>
+            <button class="btn-sm btn-danger" onclick="clearCalculator()">🧹 Limpar Tudo</button>
+        </div>
+    </div>
+
+    <div id="tab-estoque" class="tab-content">
+        <h2 class="title-estq">📦 Controle de Peças e Estoque</h2>
+        
+        <div class="grid-estoque-campos" style="background: #ecfeff; padding: 15px; border-radius: 14px; margin-bottom: 20px; border: 1px solid #cffafe;">
+            <div class="input-group">
+                <label>Nome da Peça</label>
+                <input type="text" id="peca-nome" placeholder="Ex: Cachecol de Lã">
+            </div>
+            <div class="input-group">
+                <label>Quantidade em Estoque</label>
+                <input type="number" id="peca-quantidade" value="0" min="0">
+            </div>
+            
+            <div class="input-group">
+                <label>Custo de Produção (R$)</label>
+                <input type="text" id="peca-custo-producao" readonly>
+                <span class="sublabel-hint">Custo de Produção Base do passo 3 da Aba 1</span>
+            </div>
+            
+            <div class="input-group">
+                <label>Preço Sugerido (R$)</label>
+                <input type="text" id="peca-sugerido-calculado" readonly>
+                <span class="sublabel-hint">Sugerido do passo 4 da Aba 1</span>
+            </div>
+
+            <div class="input-group">
+                <label>Sugerido Arredondado (R$)</label>
+                <input type="text" id="peca-sugerido-arredondado" readonly>
+                <span class="sublabel-hint">Arredondado do passo 4 da Aba 1</span>
+            </div>
+
+            <div class="input-group">
+                <label style="color: #1e40af;">Preço Final de Venda (R$)</label>
+                <input type="number" id="peca-preco-venda" placeholder="0.00" step="0.01">
+                <span class="sublabel-hint" style="color: #1e40af; font-weight: bold;">Preenchido pela artesã</span>
+            </div>
+
+            <div style="grid-column: 1 / -1; text-align: right; margin-top: 5px;">
+                <button class="btn-sm btn-ciano" onclick="addPeca()">+ Adicionar Peça</button>
+            </div>
+        </div>
+
+        <h4>Peças em Estoque:</h4>
+        <ul id="lista-pecas"></ul>
+    </div>
+
+    <div id="tab-custos" class="tab-content">
+        <h2 class="title-cust">🚀 Custos Iniciais e Valor para Começar</h2>
+        <p style="font-size: 0.9em; color: #64748b; margin-top: -10px;">Para te ajudar a planejar o início do seu negócio, liste e controle aqui os seus custos essenciais.</p>
+        
+        <div id="initial-costs-container"></div>
+        <button class="btn-sm btn-marinho" style="margin-top: 8px;" onclick="addInitialCostRow()">+ Inserir Equipamento/Insumo</button>
+
+        <div class="result-box marinho-light" style="margin-top: 25px;">
+            Custo Total Inicial Estimado: <span id="custo-total-inicial">R$ 0,00</span>
+        </div>
+        <p class="reminder-box" style="margin-top: 15px;">
+            💡 Este é um valor estimado para começar. Lembre-se de considerar também custos com divulgação, embalagens e taxas de feira.
+        </p>
+    </div>
+
+    <div id="tab-checklist" class="tab-content">
+        <h2 class="title-chk">🎪 Checklist da Feira - Prepare-se para o sucesso</h2>
+        
+        <h4>📅 Semana Antes</h4>
+        <ul>
+            <li><input type="checkbox"> Estoque pronto e contado</li>
+            <li><input type="checkbox"> Peças revisadas (sem defeitos)</li>
+            <li><input type="checkbox"> Etiquetas de preço prontas</li>
+            <li><input type="checkbox"> Cartões de visita separados</li>
+            <li><input type="checkbox"> Embalagens (20% a mais)</li>
+            <li><input type="checkbox"> Troco (notas pequenas e moedas)</li>
+            <li><input type="checkbox"> Divulgação no WhatsApp/Instagram</li>
+        </ul>
+
+        <h4>🌙 Véspera da Feira</h4>
+        <ul>
+            <li><input type="checkbox"> Toalha ou forração limpa</li>
+            <li><input type="checkbox"> Expositores (caixotes, suportes)</li>
+            <li><input type="checkbox"> Caderno para encomendas</li>
+            <li><input type="checkbox"> Lanche e água</li>
+            <li><input type="checkbox"> Despertador programado</li>
+        </ul>
+
+        <h4>☀️ Dia da Feira (Montagem)</h4>
+        <ul>
+            <li><input type="checkbox"> Cheguei cedo</li>
+            <li><input type="checkbox"> Peças caras na altura dos olhos</li>
+            <li><input type="checkbox"> Preços visíveis e conferidos</li>
+            <li><input type="checkbox"> Sorriso no rosto</li>
+        </ul>
+
+        <h4>🗣️ Na Hora da Venda</h4>
+        <ul>
+            <li><input type="checkbox"> Contei a história da peça</li>
+            <li><input type="checkbox"> Embalei com carinho na frente do cliente</li>
+            <li><input type="checkbox"> Cartão de visita DENTRO da embalagem</li>
+        </ul>
+
+        <div class="reminder-box">
+            <h4>💡 LEMBRETES DE OURO</h4>
+            <p>💰 "Preço baixo demais = prejuízo. Confie no seu valor."</p>
+            <p>😊 "Meu sorriso é meu melhor cartão de visitas."</p>
+            <p>📖 "Toda peça tem uma história. Contá-la faz a diferença."</p>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-sm btn-slate" onclick="window.print()">🖨️ Imprimir Checklist</button>
+        </div>
+    </div>
+
+    <footer>
+        InSight Conexões e Negócios • InSight – CRIA & ATIVA - Criação: ANA CARLA CASTELLO
+    </footer>
+
+</div>
+
+<script>
+    let rawProductionCost = 0;
+    let rawSuggestedPrice = 0;
+    let rawRoundedPrice = 0;
+    let priceWithTax = 0;
+
+    const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
+
+    // ALTERNADOR DE ABAS
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+    });
+
+    function syncCalculatedValues() {
+        document.getElementById('peca-custo-producao').value = formatCurrency(rawProductionCost);
+        document.getElementById('peca-sugerido-calculado').value = formatCurrency(rawSuggestedPrice);
+        document.getElementById('peca-sugerido-arredondado').value = formatCurrency(rawRoundedPrice);
+        
+        const nomeDaAba1 = document.getElementById('calc-nome-peca').value;
+        if(nomeDaAba1 && !document.getElementById('peca-nome').value) {
+            document.getElementById('peca-nome').value = nomeDaAba1;
+        }
+    }
+
+    // CUSTO DE MATERIAL
+    function addMaterial() {
+        const container = document.getElementById('materials-container');
+        const row = document.createElement('div');
+        row.classList.add('material-item');
+        row.innerHTML = `
+            <input type="text" class="material-name" placeholder="Nome do Material">
+            <input type="number" class="material-total-cost" placeholder="Custo Total (R$)" step="0.01" oninput="calculatePrice()">
+            <input type="number" class="material-used-proportion" placeholder="Qtd/Prop. Usada" step="0.01" oninput="calculatePrice()">
+            <button class="btn-sm btn-danger" onclick="removeMaterial(this)">X</button>
+        `;
+        container.appendChild(row);
+        calculatePrice();
+    }
+
+    function removeMaterial(btn) {
+        btn.parentNode.remove();
+        calculatePrice();
+    }
+
+    function calculatePrice() {
+        let totalMaterialsCost = 0;
+        document.querySelectorAll('.material-item').forEach(item => {
+            const cost = parseFloat(item.querySelector('.material-total-cost').value) || 0;
+            const prop = parseFloat(item.querySelector('.material-used-proportion').value) || 0;
+            totalMaterialsCost += cost * prop;
+        });
+        document.getElementById('total-materials-cost').textContent = formatCurrency(totalMaterialsCost);
+
+        const timeSpent = parseFloat(document.getElementById('time-spent').value) || 0;
+        const hourlyRate = parseFloat(document.getElementById('hourly-rate').value) || 0;
+        const totalLaborCost = timeSpent * hourlyRate;
+        document.getElementById('total-labor-cost').textContent = formatCurrency(totalLaborCost);
+
+        const otherExpenses = parseFloat(document.getElementById('other-expenses').value) || 0;
+        const profitMargin = parseFloat(document.getElementById('profit-margin').value) || 0;
+
+        rawProductionCost = totalMaterialsCost + totalLaborCost + otherExpenses;
+        document.getElementById('total-production-cost').textContent = formatCurrency(rawProductionCost);
+
+        rawSuggestedPrice = rawProductionCost * (1 + (profitMargin / 100));
+        document.getElementById('suggested-selling-price').textContent = formatCurrency(rawSuggestedPrice);
+
+        rawRoundedPrice = Math.round(rawSuggestedPrice / 5) * 5;
+        if (rawRoundedPrice < rawSuggestedPrice) {
+            rawRoundedPrice = Math.ceil(rawSuggestedPrice / 5) * 5;
+        }
+        if (rawSuggestedPrice === 0) rawRoundedPrice = 0;
+        document.getElementById('rounded-selling-price').textContent = formatCurrency(rawRoundedPrice);
+
+        // Atualiza os juros e formas de venda
+        calculateFinancing();
+        syncCalculatedValues();
+        saveCalculatorState();
+    }
+
+    // LÓGICA DO PARCELAMENTO E MAQUININHA (SEM COMPLICAÇÃO)
+    function calculateFinancing() {
+        const method = document.getElementById('sale-method').value;
+        const baseTax = parseFloat(document.getElementById('card-tax-percent').value) || 0;
+        const installmentsGroup = document.getElementById('installments-group');
+        const installmentDetailBox = document.getElementById('installment-detail-box');
+        
+        let finalTax = 0;
+
+        if (method === 'pix') {
+            installmentsGroup.style.display = 'none';
+            installmentDetailBox.style.display = 'none';
+            priceWithTax = rawRoundedPrice;
+        } else if (method === 'debito') {
+            installmentsGroup.style.display = 'none';
+            installmentDetailBox.style.display = 'none';
+            finalTax = baseTax; // Ex: 2%
+            priceWithTax = rawRoundedPrice / (1 - (finalTax / 100));
+        } else if (method === 'credito_a_vista') {
+            installmentsGroup.style.display = 'none';
+            installmentDetailBox.style.display = 'none';
+            finalTax = baseTax + 1.5; // Crédito à vista costuma ser um tiquinho maior que débito
+            priceWithTax = rawRoundedPrice / (1 - (finalTax / 100));
+        } else if (method === 'credito_parcelado') {
+            installmentsGroup.style.display = 'block';
+            installmentDetailBox.style.display = 'flex';
+            
+            const installments = parseInt(document.getElementById('sale-installments').value) || 2;
+            // Cálculo simples de mercado: Taxa base + em média 1.2% por parcela simulando antecipação
+            finalTax = baseTax + (installments * 1.2); 
+            
+            priceWithTax = rawRoundedPrice / (1 - (finalTax / 100));
+            
+            const installmentValue = priceWithTax / installments;
+            document.getElementById('installment-value-text').textContent = `${installments}x de ${formatCurrency(installmentValue)}`;
+        }
+
+        document.getElementById('final-price-with-tax').textContent = formatCurrency(priceWithTax);
+    }
+
+    function clearCalculator() {
+        document.getElementById('calc-nome-peca').value = '';
+        document.getElementById('calc-descricao-peca').value = '';
+        document.getElementById('materials-container').innerHTML = '';
+        addMaterial();
+        document.getElementById('time-spent').value = '4';
+        document.getElementById('hourly-rate').value = '30.00';
+        document.getElementById('other-expenses').value = '5.00';
+        document.getElementById('profit-margin').value = '120';
+        document.getElementById('sale-method').value = 'pix';
+        document.getElementById('card-tax-percent').value = '2.5';
+        calculatePrice();
+        localStorage.removeItem('calculatorState');
+    }
+
+    function saveCalculatorState() {
+        const state = {
+            nomePeca: document.getElementById('calc-nome-peca').value,
+            descricaoPeca: document.getElementById('calc-descricao-peca').value,
+            materials: [],
+            timeSpent: document.getElementById('time-spent').value,
+            hourlyRate: document.getElementById('hourly-rate').value,
+            otherExpenses: document.getElementById('other-expenses').value,
+            profitMargin: document.getElementById('profit-margin').value,
+            saleMethod: document.getElementById('sale-method').value,
+            cardTaxPercent: document.getElementById('card-tax-percent').value,
+            saleInstallments: document.getElementById('sale-installments').value
+        };
+        document.querySelectorAll('.material-item').forEach(item => {
+            state.materials.push({
+                name: item.querySelector('.material-name').value,
+                totalCost: item.querySelector('.material-total-cost').value,
+                usedProportion: item.querySelector('.material-used-proportion').value
+            });
+        });
+        localStorage.setItem('calculatorState', JSON.stringify(state));
+    }
+
+    function loadCalculatorState() {
+        const saved = localStorage.getItem('calculatorState');
+        const container = document.getElementById('materials-container');
+        container.innerHTML = '';
+        
+        if (saved) {
+            const state = JSON.parse(saved);
+            document.getElementById('calc-nome-peca').value = state.nomePeca || '';
+            document.getElementById('calc-descricao-peca').value = state.descricaoPeca || '';
+            
+            if(state.materials && state.materials.length > 0) {
+                state.materials.forEach(m => {
+                    const row = document.createElement('div');
+                    row.classList.add('material-item');
+                    row.innerHTML = `
+                        <input type="text" class="material-name" value="${m.name}">
+                        <input type="number" class="material-total-cost" value="${m.totalCost}" step="0.01" oninput="calculatePrice()">
+                        <input type="number" class="material-used-proportion" value="${m.usedProportion}" step="0.01" oninput="calculatePrice()">
+                        <button class="btn-sm btn-danger" onclick="removeMaterial(this)">X</button>
+                    `;
+                    container.appendChild(row);
+                });
+            } else {
+                addMaterial();
+            }
+            document.getElementById('time-spent').value = state.timeSpent || '4';
+            document.getElementById('hourly-rate').value = state.hourlyRate || '30.00';
+            document.getElementById('other-expenses').value = state.otherExpenses || '5.00';
+            document.getElementById('profit-margin').value = state.profitMargin || '120';
+            document.getElementById('sale-method').value = state.saleMethod || 'pix';
+            document.getElementById('card-tax-percent').value = state.cardTaxPercent || '2.5';
+            document.getElementById('sale-installments').value = state.saleInstallments || '2';
+        } else {
+            const defaultMaterials = [
+                {name: 'Linha de Crochê', cost: '25.00', prop: '0.8'},
+                {name: 'Etiqueta de Couro', cost: '10.00', prop: '0.1'}
+            ];
+            defaultMaterials.forEach(m => {
+                const row = document.createElement('div');
+                row.classList.add('material-item');
+                row.innerHTML = `
+                    <input type="text" class="material-name" value="${m.name}">
+                    <input type="number" class="material-total-cost" value="${m.cost}" step="0.01" oninput="calculatePrice()">
+                    <input type="number" class="material-used-proportion" value="${m.prop}" step="0.01" oninput="calculatePrice()">
+                    <button class="btn-sm btn-danger" onclick="removeMaterial(this)">X</button>
+                `;
+                container.appendChild(row);
+            });
+        }
+        calculatePrice();
+    }
+
+    // CONTROLE DE ESTOQUE
+    function addPeca() {
+        const nome = document.getElementById('peca-nome').value;
+        const qtd = parseInt(document.getElementById('peca-quantidade').value) || 0;
+        const custo = formatCurrency(rawProductionCost);
+        const venda = parseFloat(document.getElementById('peca-preco-venda').value) || 0;
+
+        if (nome) {
+            const lista = document.getElementById('lista-pecas');
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span><strong>${nome}</strong> — Qtd: ${qtd} | Custo Prod Base: ${custo} | Preço Escolhido pela Artesã: ${formatCurrency(venda)}</span>
+                <button class="btn-sm btn-danger" onclick="this.parentNode.remove(); saveInventoryState()">X</button>
+            `;
+            lista.appendChild(li);
+
+            document.getElementById('peca-nome').value = '';
+            document.getElementById('peca-quantidade').value = '0';
+            document.getElementById('peca-preco-venda').value = '';
+            saveInventoryState();
+        }
+    }
+
+    function saveInventoryState() {
+        const items = [];
+        document.querySelectorAll('#lista-pecas li').forEach(li => items.push(li.innerHTML));
+        localStorage.setItem('inventoryState', JSON.stringify(items));
+    }
+
+    function loadInventoryState() {
+        const saved = localStorage.getItem('inventoryState');
+        if (saved) {
+            const items = JSON.parse(saved);
+            const lista = document.getElementById('lista-pecas');
+            lista.innerHTML = '';
+            items.forEach(html => {
+                const li = document.createElement('li');
+                li.innerHTML = html;
+                lista.appendChild(li);
+            });
+        }
+    }
+
+    // CUSTOS INICIAIS
+    function addInitialCostRow(item = '', valor = '', obs = '') {
+        const container = document.getElementById('initial-costs-container');
+        const row = document.createElement('div');
+        row.classList.add('cost-row');
+        row.innerHTML = `
+            <input type="text" class="cost-item-name" placeholder="Item (Ex: Máquina de Costura)" value="${item}">
+            <input type="number" class="cost-item-value" placeholder="Valor (R$)" step="0.01" value="${valor}" oninput="calculateInitialCosts()">
+            <input type="text" class="cost-item-obs" placeholder="Observação" value="${obs}" oninput="calculateInitialCosts()">
+            <button class="btn-sm btn-danger" onclick="removeInitialCostRow(this)">X</button>
+        `;
+        container.appendChild(row);
+        calculateInitialCosts();
+    }
+
+    function removeInitialCostRow(btn) {
+        btn.parentNode.remove();
+        calculateInitialCosts();
+    }
+
+    function calculateInitialCosts() {
+        let totalInitialCosts = 0;
+        document.querySelectorAll('.cost-row').forEach(row => {
+            const value = parseFloat(row.querySelector('.cost-item-value').value) || 0;
+            totalInitialCosts += value;
+        });
+        document.getElementById('custo-total-inicial').textContent = formatCurrency(totalInitialCosts);
+        saveInitialCostsState();
+    }
+
+    function saveInitialCostsState() {
+        const rowsData = [];
+        document.querySelectorAll('.cost-row').forEach(row => {
+            rowsData.push({
+                item: row.querySelector('.cost-item-name').value,
+                valor: row.querySelector('.cost-item-value').value,
+                obs: row.querySelector('.cost-item-obs').value
+            });
+        });
+        localStorage.setItem('initialCostsState', JSON.stringify(rowsData));
+    }
+
+    function loadInitialCostsState() {
+        const saved = localStorage.getItem('initialCostsState');
+        const container = document.getElementById('initial-costs-container');
+        container.innerHTML = '';
+        
+        if (saved) {
+            const rowsData = JSON.parse(saved);
+            if (rowsData.length > 0) {
+                rowsData.forEach(r => addInitialCostRow(r.item, r.valor, r.obs));
+            } else {
+                setupDefaultInitialCosts();
+            }
+        } else {
+            setupDefaultInitialCosts();
+        }
+        calculateInitialCosts();
+    }
+
+    function setupDefaultInitialCosts() {
+        addInitialCostRow('Máquina de Costura', '500.00', 'Usada');
+        addInitialCostRow('Kit de Ferramentas', '150.00', 'Básico');
+        addInitialCostRow('Matéria-prima inicial', '200.00', 'Estoque mínimo');
+    }
+
+    function saveChecklistState() {
+        const state = {};
+        document.querySelectorAll('#tab-checklist input[type="checkbox"]').forEach((chk, idx) => {
+            state[`chk_${idx}`] = chk.checked;
+        });
+        localStorage.setItem('checklistState', JSON.stringify(state));
+    }
+
+    function loadChecklistState() {
+        const saved = localStorage.getItem('checklistState');
+        if (saved) {
+            const state = JSON.parse(saved);
+            document.querySelectorAll('#tab-checklist input[type="checkbox"]').forEach((chk, idx) => {
+                if (state[`chk_${idx}`] !== undefined) chk.checked = state[`chk_${idx}`];
+            });
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('#tab-checklist input[type="checkbox"]').forEach(chk => {
+            chk.addEventListener('change', saveChecklistState);
+        });
+    });
+
+    window.onload = () => {
+        loadCalculatorState();
+        loadInventoryState();
+        loadInitialCostsState();
+        loadChecklistState();
+    };
+</script>
+
+</body>
+</html>
